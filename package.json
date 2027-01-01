@@ -1,0 +1,31 @@
+{
+  "name": "ai-repetitor-rf",
+  "private": true,
+  "version": "0.5.0",
+  "type": "module",
+  "scripts": {
+    "dev:mock": "node scripts/dev-mock.mjs",
+    "dev": "vite --host 127.0.0.1 --port 43123 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 43123 --strictPort",
+    "server": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "check": "npm run typecheck && npm run check:client && npm --prefix server test",
+    "tauri": "tauri",
+    "tauri:build": "tauri build --bundles nsis",
+    "typecheck": "tsc --noEmit",
+    "check:client": "node scripts/build-program-catalog.mjs && node scripts/check-t10.ts && node --experimental-strip-types scripts/check-tour.ts && node --experimental-strip-types scripts/check-finance.ts && node --experimental-strip-types scripts/check-lessons.ts && node --experimental-strip-types scripts/check-stage2.ts && node --experimental-strip-types scripts/check-stage3.ts && node --experimental-strip-types scripts/check-stage31.ts && node --experimental-strip-types scripts/check-release-041.ts && node --experimental-strip-types scripts/check-accounts.ts && node --experimental-strip-types scripts/check-client-version.ts && node --experimental-strip-types scripts/check-speech.ts && node --experimental-strip-types scripts/check-t12.ts && node --experimental-strip-types scripts/check-t14.ts && node --experimental-strip-types scripts/e2e-t15.mjs && node scripts/check-t16.ts && node scripts/e2e-t16.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.11"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.12.0",
+    "@fontsource/literata": "^5.2.5",
+    "@fontsource/manrope": "^5.2.5",
+    "@fontsource/unbounded": "^5.2.5",
+    "fflate": "^0.8.3",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

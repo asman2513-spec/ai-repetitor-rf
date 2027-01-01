@@ -1,0 +1,22 @@
+{
+  "name": "AI Репетитор.РФ",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y poppler-utils python3-pil && npm ci",
+  "postStartCommand": "nohup npm run dev:mock > /tmp/dev-mock.log 2>&1 &",
+  "forwardPorts": [43123, 8787],
+  "portsAttributes": {
+    "43123": {
+      "label": "Парта",
+      "onAutoForward": "openPreview"
+    },
+    "8787": {
+      "label": "Mock API",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": []
+    }
+  }
+}

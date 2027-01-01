@@ -1,0 +1,22 @@
+[Unit]
+Description=AI Repetitor local tts
+After=network.target
+
+[Service]
+User=ai-speech
+Environment=LOCAL_TTS_VOICE=/opt/ai-repetitor/voices/ru_RU-natasha-medium.onnx
+EnvironmentFile=/etc/ai-repetitor-speech.conf
+WorkingDirectory=/opt/ai-repetitor/server/local-speech
+ExecStart=/opt/ai-repetitor/server/local-speech/venv/bin/python -B tts_server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

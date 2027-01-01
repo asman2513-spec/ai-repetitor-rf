@@ -1,0 +1,14 @@
+{
+  "name": "ai-repetitor-rf-server",
+  "private": true,
+  "version": "0.5.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning index.mjs",
+    "test": "node --test --test-isolation=none --test-reporter=tap test.mjs regression.test.mjs",
+    "admin": "node --disable-warning=ExperimentalWarning admin.mjs"
+  }
+}

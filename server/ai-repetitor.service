@@ -1,0 +1,20 @@
+[Unit]
+Description=AI Репетитор.РФ — сервер урока
+After=network.target
+
+[Service]
+Type=simple
+User=ai-repetitor
+Group=ai-repetitor
+WorkingDirectory=/opt/ai-repetitor/server
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/ai-repetitor/server/.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/ai-repetitor/server/index.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

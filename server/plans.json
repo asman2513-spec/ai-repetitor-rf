@@ -1,0 +1,5 @@
+[
+  {"id":"start","title":"Старт","periodMonths":1,"rubles":490,"lessons":8,"version":"t15-draft"},
+  {"id":"standard","title":"Стандарт","periodMonths":1,"rubles":990,"lessons":20,"version":"t15-draft"},
+  {"id":"intensive","title":"Интенсив","periodMonths":1,"rubles":1500,"lessons":30,"version":"t15-draft"}
+]

@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vite
+.env
+server/.env
+server/data
+data
+src-tauri/target
+src-tauri/gen/schemas
+*.sqlite
+*.sqlite3

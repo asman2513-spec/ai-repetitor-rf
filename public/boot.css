@@ -1,0 +1,38 @@
+html, body {
+  margin: 0;
+  background: #F8F6F1;
+  color: #1F2421;
+}
+
+.boot {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 32px;
+  background: #F8F6F1;
+  color: #1F2421;
+  font: 400 16px/1.4 Manrope, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+.boot-mark {
+  width: 56px;
+  height: 56px;
+  border: 3px solid #2D6A56;
+  border-right-color: #F8F6F1;
+  border-radius: 50%;
+  animation: boot-spin 0.9s linear infinite;
+}
+
+.boot p { margin: 0; color: #5C6660; }
+
+@keyframes boot-spin { to { transform: rotate(1turn); } }
+
+@media (prefers-color-scheme: dark) {
+  html, body, .boot { background: #161A18; color: #ECEAE4; }
+  .boot-mark { border-right-color: #161A18; }
+  .boot p { color: #9AA59F; }
+}

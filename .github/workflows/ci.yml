@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  mock-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LLM_PROVIDER: mock
+      STT_PROVIDER: mock
+      TTS_PROVIDER: mock
+      BILLING_ENABLED: "false"
+      ALLOW_MODEL_EVAL: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils python3-pil
+      - run: npm ci
+      - run: npm run check
+      - run: npm --prefix server test
+      - run: npm run build

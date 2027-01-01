@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Промокоды · AI Репетитор.РФ</title><main class="screen">
+<header class="topbar"><h1>Промокоды семьи</h1><div id="owner-theme"></div></header>
+<label>Персональный токен оператора <input id="token" type="password" autocomplete="off"></label>
+<label>Подтверждение изменений <input id="confirm" type="password" autocomplete="off"></label>
+<form class="panel account-form" id="create">
+<label>Что даёт код<select name="kind"><option value="free">Бесплатный доступ</option><option value="days">Доступ на несколько дней</option><option value="discount">Скидка на подписку</option></select></label>
+<label>Дней доступа или скидки (пусто — навсегда)<input name="days" type="number" min="1" max="36500"></label>
+<label>Скидка, %<input name="percent" type="number" min="1" max="100"></label>
+<label>Срок активации в днях<input name="validDays" type="number" min="1" value="30" required></label>
+<label>Сколько семей могут активировать<input name="limit" type="number" min="1" value="1" required></label>
+<button class="btn">Создать промокод</button></form>
+<section class="panel"><h2>Спрос на подписку · UTC</h2>
+<button class="btn" id="demand">Показать воронку и заявки</button>
+<button class="btn ghost" id="funnel">Воронка CSV</button> <button class="btn ghost" id="requests">Заявки CSV</button>
+<h3>По дням</h3><div id="day"></div><h3>По неделям с понедельника</h3><div id="week"></div>
+<h3>Последние 50 заявок</h3><div id="recent"></div></section>
+<div id="issued" role="status"></div><p id="message" role="status"></p><button class="btn ghost" id="refresh">Показать расходы, коды и активации</button>
+<button id="prev" class="btn ghost">Назад</button><button id="next" class="btn ghost">Далее</button><h2>Суточные лимиты платных сервисов · UTC</h2><div id="daily"></div><h2>Расходы по движкам</h2><div id="costs"></div><h2>Коды</h2><div id="codes"></div><h2>Активации</h2><div id="activations"></div>
+</main><noscript><p>Чтобы открыть промокоды, включите JavaScript в браузере.</p></noscript>
+<script type="module" src="/src/app/owner.ts"></script></html>
